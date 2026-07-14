@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MonkeyType - Test Your Typing Speed</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIk1vbmtleVR5cGUiLAogICJzaG9ydF9uYW1lIjogIk1vbmtleVR5cGUiLAogICJkZXNjcmlwdGlvbiI6ICJUZXN0IHlvdXIgdHlwaW5nIHNwZWVkIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwYTBhMGEiLAogICJ0aGVtZV9jb2xvciI6ICIjZThiODJhIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyB2aWV3Qm94PScwIDAgNTEyIDUxMiclM0UlM0NyZWN0IHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyByeD0nNTAlJyBmaWxsPSclMjMxYTFhMWEnLyUzRSUzQ3RleHQgeD0nMjU2JyB5PSczMjAnIGZvbnQtc2l6ZT0nMjUwJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmaWxsPSclMjNlOGI4MmEnIGZvbnQtZmFtaWx5PSdBcmlhbCclM0UlRTIlOEU4MyUzQy90ZXh0JTNFJTNDL3N2ZyUzRSAiLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLAogICAgICAicHVycG9zZSI6ICJhbnkgbWFzayBhbnlsYW5nIgogICAgfQogIF0KfQ==">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='50%25' fill='%231a1a1a'/%3E%3Ctext x='256' y='320' font-size='250' text-anchor='middle' fill='%23e8b82a' font-family='Arial'%3E🐵%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-card: #121212;
+            --bg-input: #121212;
+            --text-primary: #e2e2e2;
+            --text-secondary: #888;
+            --text-muted: #666;
+            --border-color: #2a2a2a;
+            --border-light: #333;
+            --accent-color: #e8b82a;
+            --accent-hover: #f0c84a;
+            --success-color: #4caf50;
+            --error-color: #ff5252;
+            --correct-color: #ffffff;
+            --incorrect-color: #ff5252;
+            --untyped-color: #666;
+            --current-color: #e8b82a;
+            --shadow-color: rgba(232, 184, 42, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .creator-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .creator-info .name {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 15px;
+            background: rgba(232, 184, 42, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(232, 184, 42, 0.2);
+        }
+
+        .creator-info .heart {
+            color: #ff5252;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .creator-info .for-text {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .creator-info .names {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .settings-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .settings-btn:hover {
+            background: var(--border-light);
+            transform: translateY(-2px);
+        }
+
+        .settings-btn i {
+            color: var(--accent-color);
+            font-size: 16px;
+        }
+
+        .share-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .share-btn:hover {
+            background: var(--border-light);
+            transform: translateY(-2px);
+        }
+
+        .share-btn i {
+            color: var(--accent-color);
+        }
+
+        .share-btn.copied {
+            background: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .share-btn.copied i {
+            color: #fff;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent-color);
+            text-shadow: 0 0 20px var(--shadow-color);
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: var(--accent-color);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .install-btn {
+            background: linear-gradient(135deg, var(--accent-color), #d4a020);
+            color: #0a0a0a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            animation: pulse 2s infinite;
+        }
+
+        .install-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 30px var(--shadow-color);
+        }
+
+        .install-btn i {
+            font-size: 18px;
+        }
+
+        .install-btn .badge {
+            background: #ff5252;
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 800;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .install-btn.installed {
+            background: var(--border-light);
+            color: var(--text-secondary);
+            box-shadow: none;
+            animation: none;
+        }
+
+        .install-btn.installed:hover {
+            background: var(--border-color);
+            transform: none;
+        }
+
+        .stats {
+            display: flex;
+            gap: 25px;
+            background: var(--bg-card);
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .stat-item span {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .stat-item i {
+            color: var(--accent-color);
+        }
+
+        .top-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .mode-btn {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .mode-btn:hover {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .mode-btn.active {
+            background: var(--accent-color);
+            color: #0a0a0a;
+            border-color: var(--accent-color);
+        }
+
+        /* Custom Text Button - Full width area */
+        .custom-text-wrapper {
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .custom-text-btn {
+            background: var(--bg-card);
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .custom-text-btn:hover {
+            background: var(--accent-color);
+            color: #0a0a0a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .custom-text-btn:active {
+            transform: scale(0.95);
+        }
+
+        .custom-text-btn i {
+            font-size: 16px;
+        }
+
+        /* Custom Text Modal */
+        .custom-text-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .custom-text-modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            border: 1px solid var(--border-color);
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-content h2 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-content p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .modal-content textarea {
+            width: 100%;
+            height: 150px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .modal-content textarea:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 20px var(--shadow-color);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: flex-end;
+        }
+
+        .modal-actions .btn {
+            padding: 12px 30px;
+        }
+
+        .text-display {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            min-height: 180px;
+            line-height: 2.2;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+        }
+
+        .text-display::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .text-display::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        .text-display::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+
+        .text-display::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+
+        .word {
+            display: inline-block;
+            margin: 0 3px;
+            transition: all 0.1s;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        .word .char {
+            display: inline-block;
+            transition: all 0.1s;
+        }
+
+        .word .char.correct {
+            color: var(--correct-color) !important;
+        }
+
+        .word .char.incorrect {
+            color: var(--incorrect-color) !important;
+            background: rgba(255, 82, 82, 0.2);
+            border-radius: 2px;
+        }
+
+        .word .char.current {
+            color: var(--current-color);
+            border-left: 2px solid var(--current-color);
+            animation: blink 1s infinite;
+        }
+
+        .word .char.untyped {
+            color: var(--untyped-color);
+        }
+
+        .word .char.space-char {
+            display: inline-block;
+            min-width: 8px;
+        }
+
+        .word .char.space-char.correct {
+            color: transparent;
+            background: none;
+            border-bottom: 2px solid var(--correct-color);
+        }
+
+        .word .char.space-char.incorrect {
+            color: transparent;
+            background: rgba(255, 82, 82, 0.3);
+            border-bottom: 2px solid var(--incorrect-color);
+        }
+
+        .word.completed {
+            opacity: 0.7;
+        }
+
+        .word.has-error .char.current {
+            border-left-color: var(--incorrect-color);
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .input-area {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        #userInput {
+            flex: 1;
+            background: var(--bg-input);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 18px;
+            outline: none;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        #userInput:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 25px var(--shadow-color);
+        }
+
+        #userInput:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #0a0a0a;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--shadow-color);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+            transform: translateY(-2px);
+        }
+
+        .results {
+            display: none;
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            margin-top: 20px;
+            animation: slideUp 0.5s ease;
+        }
+
+        .results.show {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .result-card {
+            text-align: center;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-card .label {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .result-card .value {
+            color: var(--text-primary);
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .result-card .value.gold {
+            color: var(--accent-color);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background: var(--border-color);
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+            box-shadow: 0 0 20px var(--shadow-color);
+        }
+
+        .error-indicator {
+            color: var(--incorrect-color);
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            animation: slideUp 0.3s ease;
+        }
+
+        .error-indicator.show {
+            display: flex;
+        }
+
+        /* Settings Modal */
+        .settings-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .settings-modal.show {
+            display: flex;
+        }
+
+        .settings-content {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            animation: slideUp 0.3s ease;
+        }
+
+        .settings-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .settings-content::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        .settings-content::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+
+        .settings-content h2 {
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .settings-group {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .settings-group:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .settings-group h3 {
+            color: var(--text-primary);
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settings-group h3 i {
+            color: var(--accent-color);
+        }
+
+        .settings-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .settings-row label {
+            color: var(--text-secondary);
+            font-size: 14px;
+            min-width: 100px;
+        }
+
+        .settings-row select,
+        .settings-row input[type="color"] {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .settings-row select:focus,
+        .settings-row input[type="color"]:focus {
+            border-color: var(--accent-color);
+        }
+
+        .settings-row select {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .settings-row input[type="color"] {
+            width: 50px;
+            height: 40px;
+            padding: 2px;
+            border-radius: 8px;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.active {
+            border-color: var(--text-primary);
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+
+        .color-option .check {
+            color: #fff;
+            font-size: 14px;
+            display: none;
+        }
+
+        .color-option.active .check {
+            display: block;
+        }
+
+        .settings-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: flex-end;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--accent-color);
+            padding: 15px 25px;
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            animation: slideUp 0.5s ease;
+            z-index: 1001;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        .toast i {
+            color: var(--accent-color);
+            font-size: 20px;
+        }
+
+        .install-banner {
+            display: none;
+            background: linear-gradient(135deg, var(--bg-secondary), var(--border-color));
+            border: 1px solid var(--accent-color);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            animation: slideUp 0.5s ease;
+        }
+
+        .install-banner.show {
+            display: flex;
+        }
+
+        .install-banner .banner-text {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .install-banner .banner-text i {
+            font-size: 24px;
+            color: var(--accent-color);
+        }
+
+        .install-banner .banner-text span {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .install-banner .banner-text strong {
+            color: var(--text-primary);
+        }
+
+        .install-banner .btn-install-banner {
+            background: var(--accent-color);
+            color: #0a0a0a;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .install-banner .btn-install-banner:hover {
+            background: var(--accent-hover);
+            transform: scale(1.05);
+        }
+
+        .install-banner .btn-close-banner {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .install-banner .btn-close-banner:hover {
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .creator-info {
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 12px;
+            }
+
+            .top-actions {
+                justify-content: center;
+            }
+
+            .settings-btn,
+            .share-btn {
+                flex: 1;
+                justify-content: center;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .stats {
+                width: 100%;
+                justify-content: space-around;
+            }
+            
+            .text-display {
+                font-size: 18px;
+                padding: 20px;
+            }
+            
+            .input-area {
+                flex-direction: column;
+            }
+            
+            .results.show {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .top-controls {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .mode-selector {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .custom-text-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .install-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .install-banner .banner-text {
+                flex-direction: column;
+            }
+
+            .settings-content {
+                padding: 25px;
+            }
+
+            .settings-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .settings-row label {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .stat-item {
+                font-size: 14px;
+            }
+            
+            .text-display {
+                font-size: 16px;
+                padding: 15px;
+            }
+
+            .header-actions {
+                flex-wrap: wrap;
+            }
+
+            .install-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .creator-info .name {
+                font-size: 12px;
+                padding: 2px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Top Bar with Creator Info and Actions -->
+        <div class="top-bar">
+            <div class="creator-info">
+                <span class="name">👨‍💻 by Nazih</span>
+                <span class="for-text">for</span>
+                <span class="names">❤️ Soufyan &amp; Amina</span>
+                <span class="heart">❤️</span>
+            </div>
+            <div class="top-actions">
+                <button class="settings-btn" id="settingsBtn">
+                    <i class="fas fa-cog"></i>
+                    <span id="settingsLabel">Settings</span>
+                </button>
+                <button class="share-btn" id="shareBtn">
+                    <i class="fas fa-link"></i>
+                    <span id="shareLabel">Copy Link</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-monkey"></i>
+                <span>MonkeyType</span>
+            </div>
+            <div class="header-actions">
+                <button class="install-btn" id="installBtn">
+                    <i class="fas fa-download"></i>
+                    <span id="installLabel">Install App</span>
+                    <span class="badge">FREE</span>
+                </button>
+                <div class="stats">
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">0</span>s
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span id="wpm">0</span> WPM
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="accuracy">100</span>%
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Install Banner for Mobile -->
+        <div class="install-banner" id="installBanner">
+            <div class="banner-text">
+                <i class="fas fa-mobile-alt"></i>
+                <div>
+                    <strong id="bannerTitle">Install MonkeyType App</strong>
+                    <span id="bannerDesc">• Fast typing practice on your device</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button class="btn-install-banner" id="installBannerBtn">Install Now</button>
+                <button class="btn-close-banner" id="closeBannerBtn">✕</button>
+            </div>
+        </div>
+
+        <div class="top-controls">
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="easy">Easy</button>
+                <button class="mode-btn" data-mode="medium">Medium</button>
+                <button class="mode-btn" data-mode="hard">Hard</button>
+            </div>
+            <!-- Custom Text Button - Whole area is clickable -->
+            <div class="custom-text-wrapper" id="customTextWrapper">
+                <button class="custom-text-btn" id="customTextBtn">
+                    <i class="fas fa-pen"></i>
+                    <span id="customTextLabel">Custom Text</span>
+                    <i class="fas fa-chevron-right" style="font-size: 12px; opacity: 0.6;"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="text-display" id="textDisplay">
+            <span id="wordsContainer"></span>
+        </div>
+
+        <div class="error-indicator" id="errorIndicator">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorLabel">Fix the error before continuing!</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Start typing here..." autofocus>
+            <button class="btn btn-secondary" id="resetBtn">
+                <i class="fas fa-redo"></i> <span id="resetLabel">Reset</span>
+            </button>
+        </div>
+
+        <div class="results" id="results">
+            <div class="result-card">
+                <div class="label" id="resultSpeed">Speed</div>
+                <div class="value gold" id="finalWpm">0</div>
+            </div>
+            <div class="result-card">
+                <div class="label" id="resultAccuracy">Accuracy</div>
+                <div class="value gold" id="finalAccuracy">0%</div>
+            </div>
+            <div class="result-card">
+                <div class="label" id="resultTime">Time</div>
+                <div class="value" id="finalTime">0s</div>
+            </div>
+            <div class="result-card">
+                <div class="label" id="resultWords">Words</div>
+                <div class="value" id="finalWords">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="settings-content">
+            <h2><i class="fas fa-cog"></i> <span id="settingsTitle">Settings</span></h2>
+            
+            <div class="settings-group">
+                <h3><i class="fas fa-language"></i> <span id="langLabel">Language</span></h3>
+                <div class="settings-row">
+                    <label for="languageSelect" id="langSelectLabel">Interface Language</label>
+                    <select id="languageSelect">
+                        <option value="en">🇬🇧 English</option>
+                        <option value="ar">🇸🇦 العربية</option>
+                        <option value="fr">🇫🇷 Français</option>
+                        <option value="es">🇪🇸 Español</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3><i class="fas fa-palette"></i> <span id="themeLabel">Theme Colors</span></h3>
+                <div class="settings-row">
+                    <label for="themeSelect" id="themeSelectLabel">Color Theme</label>
+                    <select id="themeSelect">
+                        <option value="gold">🏆 Gold</option>
+                        <option value="blue">🔵 Blue</option>
+                        <option value="green">🟢 Green</option>
+                        <option value="purple">🟣 Purple</option>
+                        <option value="red">🔴 Red</option>
+                        <option value="cyan">🩵 Cyan</option>
+                        <option value="pink">🩷 Pink</option>
+                        <option value="orange">🟠 Orange</option>
+                    </select>
+                </div>
+                <div class="settings-row">
+                    <label><span id="customColorLabel">Custom Color</span></label>
+                    <div class="color-options" id="colorOptions">
+                        <div class="color-option active" style="background: #e8b82a;" data-color="#e8b82a">
+                            <span class="check">✓</span>
+                        </div>
+                        <div class="color-option" style="background: #4a9eff;" data-color="#4a9eff">
+                            <span class="check">✓</span>
+                        </div>
+                        <div class="color-option" style="background: #4caf50;" data-color="#4caf50">
+                            <span class="check">✓</span>
+                        </div>
+                        <div class="color-option" style="background: #9c27b0;" data-color="#9c27b0">
+                            <span class="check">✓</span>
+                        </div>
+                        <div class="color-option" style="background: #f44336;" data-color="#f44336">
+                            <span class="check">✓</span>
+                        </div>
+                        <div class="color-option" style="background: #00bcd4;" data-color="#00bcd4">
+                            <span class="check">✓</span>
+                        </div>
+                        <div class="color-option" style="background: #e91e63;" data-color="#e91e63">
+                            <span class="check">✓</span>
+                        </div>
+                        <div class="color-option" style="background: #ff9800;" data-color="#ff9800">
+                            <span class="check">✓</span>
+                        </div>
+                        <div class="color-option" style="background: #ffffff;" data-color="#ffffff" style="border: 2px solid #666;">
+                            <span class="check" style="color: #000;">✓</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <label for="customColorPicker"><span id="pickerLabel">Pick Custom Color</span></label>
+                    <input type="color" id="customColorPicker" value="#e8b82a">
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3><i class="fas fa-text-height"></i> <span id="fontLabel">Font Size</span></h3>
+                <div class="settings-row">
+                    <label for="fontSizeSelect" id="fontSizeLabel">Text Size</label>
+                    <select id="fontSizeSelect">
+                        <option value="16">Small (16px)</option>
+                        <option value="20">Medium (20px)</option>
+                        <option value="22" selected>Large (22px)</option>
+                        <option value="26">XL (26px)</option>
+                        <option value="30">XXL (30px)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3><i class="fas fa-bolt"></i> <span id="typingLabel">Typing Options</span></h3>
+                <div class="settings-row">
+                    <label for="showErrors" id="showErrorsLabel">Show Errors</label>
+                    <select id="showErrors">
+                        <option value="true">✅ On</option>
+                        <option value="false">❌ Off</option>
+                    </select>
+                </div>
+                <div class="settings-row">
+                    <label for="autoFocus" id="autoFocusLabel">Auto Focus</label>
+                    <select id="autoFocus">
+                        <option value="true">✅ On</option>
+                        <option value="false">❌ Off</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <button class="btn btn-secondary" id="settingsClose">
+                    <i class="fas fa-times"></i> <span id="closeLabel">Close</span>
+                </button>
+                <button class="btn btn-primary" id="settingsSave">
+                    <i class="fas fa-save"></i> <span id="saveLabel">Save Settings</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Text Modal -->
+    <div class="custom-text-modal" id="customModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-pen"></i> <span id="customTitle">Custom Text</span></h2>
+            <p id="customDesc">Enter your own text to practice typing. The text will be split into words automatically.</p>
+            <textarea id="customTextArea" placeholder="Type or paste your custom text here..."></textarea>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="modalCancel">
+                    <i class="fas fa-times"></i> <span id="cancelLabel">Cancel</span>
+                </button>
+                <button class="btn btn-primary" id="modalApply">
+                    <i class="fas fa-check"></i> <span id="applyLabel">Apply Text</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Settings saved!</span>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                settings: 'Settings',
+                share: 'Copy Link',
+                install: 'Install App',
+                customText: 'Custom Text',
+                reset: 'Reset',
+                error: 'Fix the error before continuing!',
+                speed: 'Speed',
+                accuracy: 'Accuracy',
+                time: 'Time',
+                words: 'Words',
+                settingsTitle: 'Settings',
+                langLabel: 'Language',
+                langSelectLabel: 'Interface Language',
+                themeLabel: 'Theme Colors',
+                themeSelectLabel: 'Color Theme',
+                customColorLabel: 'Custom Color',
+                pickerLabel: 'Pick Custom Color',
+                fontLabel: 'Font Size',
+                fontSizeLabel: 'Text Size',
+                typingLabel: 'Typing Options',
+                showErrorsLabel: 'Show Errors',
+                autoFocusLabel: 'Auto Focus',
+                closeLabel: 'Close',
+                saveLabel: 'Save Settings',
+                customTitle: 'Custom Text',
+                customDesc: 'Enter your own text to practice typing. The text will be split into words automatically.',
+                cancelLabel: 'Cancel',
+                applyLabel: 'Apply Text',
+                bannerTitle: 'Install MonkeyType App',
+                bannerDesc: '• Fast typing practice on your device',
+                copied: 'Copied!',
+                linkCopied: '✅ Link copied to clipboard!',
+                settingsSaved: '✅ Settings saved!',
+                installSuccess: '✅ MonkeyType installed successfully!',
+                installNow: 'Install Now'
+            },
+            ar: {
+                settings: 'الإعدادات',
+                share: 'نسخ الرابط',
+                install: 'تثبيت التطبيق',
+                customText: 'نص مخصص',
+                reset: 'إعادة',
+                error: 'أصلح الخطأ قبل المتابعة!',
+                speed: 'السرعة',
+                accuracy: 'الدقة',
+                time: 'الوقت',
+                words: 'الكلمات',
+                settingsTitle: 'الإعدادات',
+                langLabel: 'اللغة',
+                langSelectLabel: 'لغة الواجهة',
+                themeLabel: 'ألوان المظهر',
+                themeSelectLabel: 'مظهر الألوان',
+                customColorLabel: 'لون مخصص',
+                pickerLabel: 'اختر لون مخصص',
+                fontLabel: 'حجم الخط',
+                fontSizeLabel: 'حجم النص',
+                typingLabel: 'خيارات الكتابة',
+                showErrorsLabel: 'إظهار الأخطاء',
+                autoFocusLabel: 'التركيز التلقائي',
+                closeLabel: 'إغلاق',
+                saveLabel: 'حفظ الإعدادات',
+                customTitle: 'نص مخصص',
+                customDesc: 'أدخل النص الخاص بك للتدرب على الكتابة. سيتم تقسيم النص إلى كلمات تلقائياً.',
+                cancelLabel: 'إلغاء',
+                applyLabel: 'تطبيق النص',
+                bannerTitle: 'تثبيت تطبيق MonkeyType',
+                bannerDesc: '• تدرب على الكتابة بسرعة على جهازك',
+                copied: 'تم النسخ!',
+                linkCopied: '✅ تم نسخ الرابط!',
+                settingsSaved: '✅ تم حفظ الإعدادات!',
+                installSuccess: '✅ تم تثبيت MonkeyType بنجاح!',
+                installNow: 'تثبيت الآن'
+            },
+            fr: {
+                settings: 'Paramètres',
+                share: 'Copier le lien',
+                install: 'Installer l\'app',
+                customText: 'Texte personnalisé',
+                reset: 'Réinitialiser',
+                error: 'Corrigez l\'erreur avant de continuer !',
+                speed: 'Vitesse',
+                accuracy: 'Précision',
+                time: 'Temps',
+                words: 'Mots',
+                settingsTitle: 'Paramètres',
+                langLabel: 'Langue',
+                langSelectLabel: 'Langue de l\'interface',
+                themeLabel: 'Couleurs du thème',
+                themeSelectLabel: 'Thème de couleurs',
+                customColorLabel: 'Couleur personnalisée',
+                pickerLabel: 'Choisir une couleur',
+                fontLabel: 'Taille de police',
+                fontSizeLabel: 'Taille du texte',
+                typingLabel: 'Options de frappe',
+                showErrorsLabel: 'Afficher les erreurs',
+                autoFocusLabel: 'Focus automatique',
+                closeLabel: 'Fermer',
+                saveLabel: 'Enregistrer',
+                customTitle: 'Texte personnalisé',
+                customDesc: 'Entrez votre propre texte pour vous entraîner à taper. Le texte sera divisé en mots automatiquement.',
+                cancelLabel: 'Annuler',
+                applyLabel: 'Appliquer',
+                bannerTitle: 'Installer MonkeyType',
+                bannerDesc: '• Entraînement rapide sur votre appareil',
+                copied: 'Copié !',
+                linkCopied: '✅ Lien copié !',
+                settingsSaved: '✅ Paramètres enregistrés !',
+                installSuccess: '✅ MonkeyType installé avec succès !',
+                installNow: 'Installer'
+            },
+            es: {
+                settings: 'Ajustes',
+                share: 'Copiar enlace',
+                install: 'Instalar app',
+                customText: 'Texto personalizado',
+                reset: 'Reiniciar',
+                error: '¡Corrige el error antes de continuar!',
+                speed: 'Velocidad',
+                accuracy: 'Precisión',
+                time: 'Tiempo',
+                words: 'Palabras',
+                settingsTitle: 'Ajustes',
+                langLabel: 'Idioma',
+                langSelectLabel: 'Idioma de la interfaz',
+                themeLabel: 'Colores del tema',
+                themeSelectLabel: 'Tema de colores',
+                customColorLabel: 'Color personalizado',
+                pickerLabel: 'Elegir color',
+                fontLabel: 'Tamaño de fuente',
+                fontSizeLabel: 'Tamaño del texto',
+                typingLabel: 'Opciones de escritura',
+                showErrorsLabel: 'Mostrar errores',
+                autoFocusLabel: 'Enfoque automático',
+                closeLabel: 'Cerrar',
+                saveLabel: 'Guardar',
+                customTitle: 'Texto personalizado',
+                customDesc: 'Ingresa tu propio texto para practicar escritura. El texto se dividirá en palabras automáticamente.',
+                cancelLabel: 'Cancelar',
+                applyLabel: 'Aplicar',
+                bannerTitle: 'Instalar MonkeyType',
+                bannerDesc: '• Práctica rápida en tu dispositivo',
+                copied: '¡Copiado!',
+                linkCopied: '✅ ¡Enlace copiado!',
+                settingsSaved: '✅ ¡Ajustes guardados!',
+                installSuccess: '✅ ¡MonkeyType instalado con éxito!',
+                installNow: 'Instalar'
+            }
+        };
+
+        // Theme colors
+        const themes = {
+            gold: { accent: '#e8b82a', shadow: 'rgba(232, 184, 42, 0.3)' },
+            blue: { accent: '#4a9eff', shadow: 'rgba(74, 158, 255, 0.3)' },
+            green: { accent: '#4caf50', shadow: 'rgba(76, 175, 80, 0.3)' },
+            purple: { accent: '#9c27b0', shadow: 'rgba(156, 39, 176, 0.3)' },
+            red: { accent: '#f44336', shadow: 'rgba(244, 67, 54, 0.3)' },
+            cyan: { accent: '#00bcd4', shadow: 'rgba(0, 188, 212, 0.3)' },
+            pink: { accent: '#e91e63', shadow: 'rgba(233, 30, 99, 0.3)' },
+            orange: { accent: '#ff9800', shadow: 'rgba(255, 152, 0, 0.3)' }
+        };
+
+        let currentLanguage = 'en';
+        let currentTheme = 'gold';
+        let currentColor = '#e8b82a';
+        let fontSize = 22;
+        let showErrors = true;
+        let autoFocus = true;
+
+        // DOM Elements
+        const wordsContainer = document.getElementById('wordsContainer');
+        const userInput = document.getElementById('userInput');
+        const timerDisplay = document.getElementById('timer');
+        const wpmDisplay = document.getElementById('wpm');
+        const accuracyDisplay = document.getElementById('accuracy');
+        const progressFill = document.getElementById('progressFill');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultsDiv = document.getElementById('results');
+        const finalWpm = document.getElementById('finalWpm');
+        const finalAccuracy = document.getElementById('finalAccuracy');
+        const finalTime = document.getElementById('finalTime');
+        const finalWords = document.getElementById('finalWords');
+        const customTextBtn = document.getElementById('customTextBtn');
+        const customTextWrapper = document.getElementById('customTextWrapper');
+        const customModal = document.getElementById('customModal');
+        const customTextArea = document.getElementById('customTextArea');
+        const modalCancel = document.getElementById('modalCancel');
+        const modalApply = document.getElementById('modalApply');
+        const installBtn = document.getElementById('installBtn');
+        const installBanner = document.getElementById('installBanner');
+        const installBannerBtn = document.getElementById('installBannerBtn');
+        const closeBannerBtn = document.getElementById('closeBannerBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsModal = document.getElementById('settingsModal');
+        const settingsClose = document.getElementById('settingsClose');
+        const settingsSave = document.getElementById('settingsSave');
+        const languageSelect = document.getElementById('languageSelect');
+        const themeSelect = document.getElementById('themeSelect');
+        const customColorPicker = document.getElementById('customColorPicker');
+        const fontSizeSelect = document.getElementById('fontSizeSelect');
+        const showErrorsSelect = document.getElementById('showErrors');
+        const autoFocusSelect = document.getElementById('autoFocus');
+        const colorOptions = document.getElementById('colorOptions');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const errorIndicator = document.getElementById('errorIndicator');
+
+        // Text data
+        const texts = {
+            en: {
+                easy: [
+                    "The cat sleeps on the warm carpet under the sun in the cozy living room",
+                    "The bird sings on the high tree branch in the beautiful garden",
+                    "Books are useful and enjoyable to read in your free time",
+                    "Water is a great blessing we need for life and growth"
+                ],
+                medium: [
+                    "Modern technology has dramatically changed our way of life in amazing ways",
+                    "Artificial intelligence has become part of our daily lives in every field",
+                    "Environmental sustainability requires collective efforts to protect our planet",
+                    "Lifelong learning is the key to success in this fast changing world"
+                ],
+                hard: [
+                    "Digital transformation in organizations requires integrated strategies and a clear vision for the future",
+                    "Technological innovation drives change in labor markets and creates diverse new opportunities",
+                    "The balance between professional and personal life requires organization and advanced self awareness",
+                    "The knowledge economy depends on creativity innovation and continuously renewed knowledge"
+                ]
+            },
+            ar: {
+                easy: [
+                    "القطة تنام على السجادة الدافئة تحت الشمس في غرفة المعيشة المريحة",
+                    "العصفور يغرد على غصن الشجرة العالية في الحديقة الجميلة",
+                    "الكتب مفيدة وممتعة للقراءة في أوقات فراغك",
+                    "الماء نعمة عظيمة نحتاجها للحياة والنمو"
+                ],
+                medium: [
+                    "التكنولوجيا الحديثة غيرت حياتنا بشكل جذري بطرق مذهلة",
+                    "الذكاء الاصطناعي أصبح جزءاً من حياتنا اليومية في كل مجال",
+                    "الاستدامة البيئية تتطلب جهوداً جماعية لحماية كوكبنا",
+                    "التعلم المستمر هو مفتاح النجاح في هذا العالم المتغير"
+                ],
+                hard: [
+                    "التحول الرقمي في المؤسسات يتطلب استراتيجيات متكاملة ورؤية واضحة للمستقبل",
+                    "الابتكار التكنولوجي يقود التغيير في أسواق العمل ويخلق فرصاً جديدة ومتنوعة",
+                    "التوازن بين الحياة العملية والشخصية يحتاج إلى تنظيم ووعي ذاتي متقدم",
+                    "اقتصاد المعرفة يعتمد على الإبداع والابتكار والمعرفة المتجددة باستمرار"
+                ]
+            },
+            fr: {
+                easy: [
+                    "Le chat dort sur le tapis chaud sous le soleil dans le salon confortable",
+                    "L'oiseau chante sur la haute branche de l'arbre dans le beau jardin",
+                    "Les livres sont utiles et agréables à lire pendant votre temps libre",
+                    "L'eau est une grande bénédiction dont nous avons besoin pour la vie"
+                ],
+                medium: [
+                    "La technologie moderne a radicalement changé notre mode de vie de manière étonnante",
+                    "L'intelligence artificielle fait désormais partie de notre vie quotidienne dans tous les domaines",
+                    "La durabilité environnementale nécessite des efforts collectifs pour protéger notre planète",
+                    "L'apprentissage tout au long de la vie est la clé du succès dans ce monde en évolution"
+                ],
+                hard: [
+                    "La transformation numérique dans les organisations nécessite des stratégies intégrées et une vision claire pour l'avenir",
+                    "L'innovation technologique stimule les changements sur les marchés du travail et crée de nouvelles opportunités",
+                    "L'équilibre entre vie professionnelle et personnelle nécessite une organisation et une conscience de soi avancée",
+                    "L'économie de la connaissance repose sur la créativité, l'innovation et des connaissances constamment renouvelées"
+                ]
+            },
+            es: {
+                easy: [
+                    "El gato duerme en la alfombra cálida bajo el sol en la acogedora sala de estar",
+                    "El pájaro canta en la alta rama del árbol en el hermoso jardín",
+                    "Los libros son útiles y agradables de leer en tu tiempo libre",
+                    "El agua es una gran bendición que necesitamos para la vida y el crecimiento"
+                ],
+                medium: [
+                    "La tecnología moderna ha cambiado dramáticamente nuestra forma de vida de manera asombrosa",
+                    "La inteligencia artificial se ha convertido en parte de nuestra vida diaria en todos los campos",
+                    "La sostenibilidad ambiental requiere esfuerzos colectivos para proteger nuestro planeta",
+                    "El aprendizaje permanente es la clave del éxito en este mundo que cambia rápidamente"
+                ],
+                hard: [
+                    "La transformación digital en las organizaciones requiere estrategias integradas y una visión clara para el futuro",
+                    "La innovación tecnológica impulsa el cambio en los mercados laborales y crea nuevas oportunidades diversas",
+                    "El equilibrio entre la vida profesional y personal requiere organización y autoconciencia avanzada",
+                    "La economía del conocimiento depende de la creatividad, la innovación y el conocimiento constantemente renovado"
+                ]
+            }
+        };
+
+        let currentWords = [];
+        let currentWordIndex = 0;
+        let charIndex = 0;
+        let isStarted = false;
+        let startTime = null;
+        let timerInterval = null;
+        let elapsedTime = 0;
+        let totalChars = 0;
+        let correctChars = 0;
+        let currentMode = 'easy';
+        let isCustomText = false;
+        let deferredPrompt = null;
+        let hasError = false;
+        let typedChars = [];
+
+        function updateUI() {
+            const t = translations[currentLanguage] || translations.en;
+            document.getElementById('settingsLabel').textContent = t.settings;
+            document.getElementById('shareLabel').textContent = t.share;
+            document.getElementById('installLabel').textContent = t.install;
+            document.getElementById('customTextLabel').textContent = t.customText;
+            document.getElementById('resetLabel').textContent = t.reset;
+            document.getElementById('errorLabel').textContent = t.error;
+            document.getElementById('resultSpeed').textContent = t.speed;
+            document.getElementById('resultAccuracy').textContent = t.accuracy;
+            document.getElementById('resultTime').textContent = t.time;
+            document.getElementById('resultWords').textContent = t.words;
+            document.getElementById('settingsTitle').textContent = t.settingsTitle;
+            document.getElementById('langLabel').textContent = t.langLabel;
+            document.getElementById('langSelectLabel').textContent = t.langSelectLabel;
+            document.getElementById('themeLabel').textContent = t.themeLabel;
+            document.getElementById('themeSelectLabel').textContent = t.themeSelectLabel;
+            document.getElementById('customColorLabel').textContent = t.customColorLabel;
+            document.getElementById('pickerLabel').textContent = t.pickerLabel;
+            document.getElementById('fontLabel').textContent = t.fontLabel;
+            document.getElementById('fontSizeLabel').textContent = t.fontSizeLabel;
+            document.getElementById('typingLabel').textContent = t.typingLabel;
+            document.getElementById('showErrorsLabel').textContent = t.showErrorsLabel;
+            document.getElementById('autoFocusLabel').textContent = t.autoFocusLabel;
+            document.getElementById('closeLabel').textContent = t.closeLabel;
+            document.getElementById('saveLabel').textContent = t.saveLabel;
+            document.getElementById('customTitle').textContent = t.customTitle;
+            document.getElementById('customDesc').textContent = t.customDesc;
+            document.getElementById('cancelLabel').textContent = t.cancelLabel;
+            document.getElementById('applyLabel').textContent = t.applyLabel;
+            document.getElementById('bannerTitle').textContent = t.bannerTitle;
+            document.getElementById('bannerDesc').textContent = t.bannerDesc;
+            document.getElementById('installBannerBtn').textContent = t.installNow;
+            
+            userInput.placeholder = currentLanguage === 'ar' ? 'ابدأ الكتابة هنا...' : 
+                                   currentLanguage === 'fr' ? 'Commencez à taper ici...' :
+                                   currentLanguage === 'es' ? 'Empieza a escribir aquí...' :
+                                   'Start typing here...';
+        }
+
+        function applyTheme(color) {
+            const root = document.documentElement;
+            root.style.setProperty('--accent-color', color);
+            root.style.setProperty('--accent-hover', color + 'cc');
+            root.style.setProperty('--shadow-color', color + '44');
+            root.style.setProperty('--current-color', color);
+            document.querySelector('.logo').style.color = color;
+            document.querySelector('.logo i').style.color = color;
+            document.querySelector('.install-btn').style.background = `linear-gradient(135deg, ${color}, ${color}cc)`;
+            document.querySelector('.install-btn').style.boxShadow = `0 4px 15px ${color}44`;
+        }
+
+        function applyFontSize(size) {
+            document.querySelector('.text-display').style.fontSize = size + 'px';
+            fontSize = size;
+        }
+
+        function getRandomText(mode) {
+            const langTexts = texts[currentLanguage] || texts.en;
+            const modeTexts = langTexts[mode] || langTexts.easy;
+            return modeTexts[Math.floor(Math.random() * modeTexts.length)];
+        }
+
+        function initTest(customText = null) {
+            let text;
+            if (customText) {
+                text = customText;
+                isCustomText = true;
+            } else {
+                text = getRandomText(currentMode);
+                isCustomText = false;
+            }
+            
+            currentWords = text.split(' ').filter(word => word.length > 0);
+            if (currentWords.length === 0) {
+                currentWords = ['Type', 'something', 'here'];
+            }
+            
+            currentWordIndex = 0;
+            charIndex = 0;
+            isStarted = false;
+            startTime = null;
+            elapsedTime = 0;
+            totalChars = 0;
+            correctChars = 0;
+            hasError = false;
+            typedChars = [];
+            
+            clearInterval(timerInterval);
+            timerInterval = null;
+            
+            timerDisplay.textContent = '0';
+            wpmDisplay.textContent = '0';
+            accuracyDisplay.textContent = '100';
+            progressFill.style.width = '0%';
+            
+            resultsDiv.classList.remove('show');
+            resultsDiv.style.display = 'none';
+            errorIndicator.classList.remove('show');
+            
+            userInput.value = '';
+            userInput.disabled = false;
+            if (autoFocus) userInput.focus();
+            
+            renderWords();
+        }
+
+        function renderWords() {
+            wordsContainer.innerHTML = '';
+            currentWords.forEach((word, wordIdx) => {
+                const wordSpan = document.createElement('span');
+                wordSpan.className = 'word';
+                if (wordIdx === currentWordIndex) {
+                    wordSpan.classList.add('current');
+                }
+                
+                for (let i = 0; i < word.length; i++) {
+                    const charSpan = document.createElement('span');
+                    charSpan.className = 'char untyped';
+                    charSpan.textContent = word[i];
+                    
+                    if (wordIdx === currentWordIndex && i === charIndex) {
+                        charSpan.classList.remove('untyped');
+                        charSpan.classList.add('current');
+                    }
+                    
+                    wordSpan.appendChild(charSpan);
+                }
+                wordsContainer.appendChild(wordSpan);
+            });
+        }
+
+        function updateWordDisplay() {
+            const allChars = wordsContainer.querySelectorAll('.char');
+            let charCounter = 0;
+            
+            for (let wordIdx = 0; wordIdx < currentWords.length; wordIdx++) {
+                const word = currentWords[wordIdx];
+                for (let i = 0; i < word.length; i++) {
+                    const charSpan = allChars[charCounter];
+                    if (charSpan) {
+                        charSpan.className = 'char';
+                        if (wordIdx < currentWordIndex) {
+                            charSpan.classList.add('correct');
+                        } else if (wordIdx === currentWordIndex && i < charIndex) {
+                            if (typedChars[i] === word[i]) {
+                                charSpan.classList.add('correct');
+                            } else {
+                                charSpan.classList.add('incorrect');
+                            }
+                        } else if (wordIdx === currentWordIndex && i === charIndex) {
+                            charSpan.classList.add('current');
+                        } else {
+                            charSpan.classList.add('untyped');
+                        }
+                    }
+                    charCounter++;
+                }
+            }
+        }
+
+        function updateProgress() {
+            const progress = (currentWordIndex / currentWords.length) * 100;
+            progressFill.style.width = Math.min(progress, 100) + '%';
+        }
+
+        function updateStats() {
+            if (elapsedTime > 0) {
+                const wpm = Math.round((correctChars / 5) / (elapsedTime / 60));
+                wpmDisplay.textContent = wpm || 0;
+            }
+            
+            const accuracy = totalChars > 0 ? Math.round((correctChars / totalChars) * 100) : 100;
+            accuracyDisplay.textContent = accuracy;
+        }
+
+        function finishTest() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            userInput.disabled = true;
+            
+            const wpm = Math.round((correctChars / 5) / (elapsedTime / 60));
+            const accuracy = totalChars > 0 ? Math.round((correctChars / totalChars) * 100) : 100;
+            
+            finalWpm.textContent = wpm || 0;
+            finalAccuracy.textContent = accuracy + '%';
+            finalTime.textContent = elapsedTime + 's';
+            finalWords.textContent = currentWords.length;
+            
+            resultsDiv.style.display = 'grid';
+            setTimeout(() => {
+                resultsDiv.classList.add('show');
+            }, 10);
+        }
+
+        userInput.addEventListener('input', function() {
+            if (!isStarted) {
+                isStarted = true;
+                startTime = Date.now();
+                timerInterval = setInterval(() => {
+                    elapsedTime = Math.floor((Date.now() - startTime) / 1000);
+                    timerDisplay.textContent = elapsedTime;
+                    updateStats();
+                }, 100);
+            }
+
+            const input = this.value;
+            const currentWord = currentWords[currentWordIndex] || '';
+            
+            if (hasError) {
+                const errorIndex = typedChars.findIndex((ch, idx) => ch !== currentWord[idx]);
+                if (errorIndex !== -1) {
+                    if (input.length > errorIndex) {
+                        this.value = input.slice(0, errorIndex + 1);
+                        return;
+                    }
+                    if (input.length > errorIndex && input[errorIndex] === currentWord[errorIndex]) {
+                        typedChars[errorIndex] = input[errorIndex];
+                        hasError = false;
+                        errorIndicator.classList.remove('show');
+                        charIndex = input.length;
+                        updateWordDisplay();
+                        this.value = input;
+                        return;
+                    }
+                }
+            }
+            
+            if (input.length > currentWord.length) {
+                this.value = input.slice(0, currentWord.length);
+                return;
+            }
+            
+            charIndex = input.length;
+            typedChars = input.split('');
+            
+            let hasNewError = false;
+            for (let i = 0; i < input.length; i++) {
+                if (input[i] !== currentWord[i]) {
+                    hasNewError = true;
+                    hasError = true;
+                    errorIndicator.classList.add('show');
+                    break;
+                }
+            }
+            
+            if (!hasNewError && input.length === currentWord.length) {
+                correctChars += currentWord.length;
+                totalChars += currentWord.length;
+                currentWordIndex++;
+                charIndex = 0;
+                typedChars = [];
+                hasError = false;
+                errorIndicator.classList.remove('show');
+                this.value = '';
+                renderWords();
+                updateWordDisplay();
+                updateProgress();
+                updateStats();
+                
+                if (currentWordIndex >= currentWords.length) {
+                    finishTest();
+                }
+                return;
+            }
+            
+            if (hasError && input.length < currentWord.length) {
+                updateWordDisplay();
+                errorIndicator.classList.add('show');
+                return;
+            }
+            
+            updateWordDisplay();
+            updateStats();
+        });
+
+        userInput.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const t = translations[currentLanguage] || translations.en;
+            showToast('⛔ ' + (currentLanguage === 'ar' ? 'اللصق غير مسموح!' : 'Pasting is not allowed!'), 'fa-times-circle');
+        });
+
+        function showToast(message, icon = 'fa-check-circle') {
+            toastMessage.textContent = message;
+            toast.querySelector('i').className = `fas ${icon}`;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Event Listeners
+        resetBtn.addEventListener('click', function() {
+            if (isCustomText) {
+                initTest(customTextArea.value || 'Type your custom text here');
+            } else {
+                initTest();
+            }
+        });
+
+        let modeBtns = document.querySelectorAll('.mode-btn');
+        modeBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                modeBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentMode = this.dataset.mode;
+                isCustomText = false;
+                initTest();
+            });
+        });
+
+        // Custom Text - Click on the whole wrapper area opens modal
+        function openCustomTextModal() {
+            customModal.classList.add('show');
+            customTextArea.value = currentWords.join(' ');
+        }
+
+        customTextWrapper.addEventListener('click', function(e) {
+            // Don't trigger if clicking inside modal (to prevent conflicts)
+            if (!e.target.closest('.custom-text-modal')) {
+                openCustomTextModal();
+            }
+        });
+
+        // Also keep button click
+        customTextBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            openCustomTextModal();
+        });
+
+        modalCancel.addEventListener('click', function() {
+            customModal.classList.remove('show');
+        });
+
+        modalApply.addEventListener('click', function() {
+            const customText = customTextArea.value.trim();
+            if (customText.length > 0) {
+                initTest(customText);
+                customModal.classList.remove('show');
+                modeBtns.forEach(b => b.classList.remove('active'));
+            } else {
+                const t = translations[currentLanguage] || translations.en;
+                alert(currentLanguage === 'ar' ? 'الرجاء إدخال بعض النص للتدرب!' : 'Please enter some text to practice!');
+            }
+        });
+
+        customModal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('show');
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && customModal.classList.contains('show')) {
+                customModal.classList.remove('show');
+            }
+            if (e.key === 'Escape' && settingsModal.classList.contains('show')) {
+                settingsModal.classList.remove('show');
+            }
+        });
+
+        // Settings
+        settingsBtn.addEventListener('click', function() {
+            settingsModal.classList.add('show');
+            languageSelect.value = currentLanguage;
+            themeSelect.value = currentTheme;
+            customColorPicker.value = currentColor;
+            fontSizeSelect.value = fontSize;
+            showErrorsSelect.value = showErrors.toString();
+            autoFocusSelect.value = autoFocus.toString();
+            
+            document.querySelectorAll('.color-option').forEach(el => {
+                el.classList.toggle('active', el.dataset.color === currentColor);
+            });
+        });
+
+        settingsClose.addEventListener('click', function() {
+            settingsModal.classList.remove('show');
+        });
+
+        settingsSave.addEventListener('click', function() {
+            currentLanguage = languageSelect.value;
+            currentTheme = themeSelect.value;
+            currentColor = customColorPicker.value;
+            fontSize = parseInt(fontSizeSelect.value);
+            showErrors = showErrorsSelect.value === 'true';
+            autoFocus = autoFocusSelect.value === 'true';
+            
+            applyTheme(currentColor);
+            applyFontSize(fontSize);
+            updateUI();
+            
+            localStorage.setItem('monkeytype_language', currentLanguage);
+            localStorage.setItem('monkeytype_theme', currentTheme);
+            localStorage.setItem('monkeytype_color', currentColor);
+            localStorage.setItem('monkeytype_fontsize', fontSize);
+            localStorage.setItem('monkeytype_showerrors', showErrors);
+            localStorage.setItem('monkeytype_autofocus', autoFocus);
+            
+            settingsModal.classList.remove('show');
+            const t = translations[currentLanguage] || translations.en;
+            showToast(t.settingsSaved);
+            
+            initTest();
+        });
+
+        colorOptions.addEventListener('click', function(e) {
+            const option = e.target.closest('.color-option');
+            if (option) {
+                document.querySelectorAll('.color-option').forEach(el => el.classList.remove('active'));
+                option.classList.add('active');
+                customColorPicker.value = option.dataset.color;
+                currentColor = option.dataset.color;
+            }
+        });
+
+        customColorPicker.addEventListener('input', function() {
+            document.querySelectorAll('.color-option').forEach(el => {
+                el.classList.toggle('active', el.dataset.color === this.value);
+            });
+            currentColor = this.value;
+        });
+
+        shareBtn.addEventListener('click', async function() {
+            const url = window.location.href;
+            const t = translations[currentLanguage] || translations.en;
+            try {
+                await navigator.clipboard.writeText(url);
+                this.classList.add('copied');
+                this.innerHTML = `<i class="fas fa-check"></i> <span>${t.copied}</span>`;
+                showToast(t.linkCopied, 'fa-link');
+                setTimeout(() => {
+                    this.classList.remove('copied');
+                    this.innerHTML = `<i class="fas fa-link"></i> <span>${t.share}</span>`;
+                }, 2000);
+            } catch (err) {
+                const textArea = document.createElement('textarea');
+                textArea.value = url;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast(t.linkCopied, 'fa-link');
+            }
+        });
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.style.display = 'flex';
+            installBanner.classList.add('show');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredPrompt = null;
+            installBtn.classList.add('installed');
+            const t = translations[currentLanguage] || translations.en;
+            installBtn.innerHTML = `<i class="fas fa-check"></i> <span>${t.installed || 'Installed'}</span>`;
+            installBanner.classList.remove('show');
+            showToast(t.installSuccess, 'fa-check-circle');
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    const t = translations[currentLanguage] || translations.en;
+                    if (choiceResult.outcome === 'accepted') {
+                        showToast('🎉 ' + (currentLanguage === 'ar' ? 'تم تثبيت التطبيق بنجاح!' : 'App installed successfully!'), 'fa-check-circle');
+                    } else {
+                        showToast(currentLanguage === 'ar' ? 'تم إلغاء التثبيت' : 'Installation cancelled', 'fa-times-circle');
+                    }
+                    deferredPrompt = null;
+                });
+            } else {
+                const t = translations[currentLanguage] || translations.en;
+                if (navigator.userAgent.includes('Android')) {
+                    showToast('📱 ' + (currentLanguage === 'ar' ? 'افتح في Chrome واضغط "إضافة إلى الشاشة الرئيسية"' : 'Open in Chrome and tap "Add to Home Screen"'), 'fa-chrome');
+                } else if (navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad')) {
+                    showToast('📱 ' + (currentLanguage === 'ar' ? 'اضغط زر المشاركة واختر "إضافة إلى الشاشة الرئيسية"' : 'Tap Share button and select "Add to Home Screen"'), 'fa-safari');
+                } else {
+                    showToast('💻 ' + (currentLanguage === 'ar' ? 'أضف هذه الصفحة إلى المفضلة للوصول السريع' : 'Bookmark this page for quick access'), 'fa-bookmark');
+                }
+            }
+        }
+
+        installBtn.addEventListener('click', installApp);
+        installBannerBtn.addEventListener('click', installApp);
+        closeBannerBtn.addEventListener('click', () => {
+            installBanner.classList.remove('show');
+        });
+
+        function loadSettings() {
+            const savedLang = localStorage.getItem('monkeytype_language');
+            const savedTheme = localStorage.getItem('monkeytype_theme');
+            const savedColor = localStorage.getItem('monkeytype_color');
+            const savedFontSize = localStorage.getItem('monkeytype_fontsize');
+            const savedShowErrors = localStorage.getItem('monkeytype_showerrors');
+            const savedAutoFocus = localStorage.getItem('monkeytype_autofocus');
+            
+            if (savedLang) currentLanguage = savedLang;
+            if (savedTheme) currentTheme = savedTheme;
+            if (savedColor) currentColor = savedColor;
+            if (savedFontSize) fontSize = parseInt(savedFontSize);
+            if (savedShowErrors) showErrors = savedShowErrors === 'true';
+            if (savedAutoFocus) autoFocus = savedAutoFocus === 'true';
+            
+            languageSelect.value = currentLanguage;
+            themeSelect.value = currentTheme;
+            customColorPicker.value = currentColor;
+            fontSizeSelect.value = fontSize;
+            showErrorsSelect.value = showErrors.toString();
+            autoFocusSelect.value = autoFocus.toString();
+            
+            applyTheme(currentColor);
+            applyFontSize(fontSize);
+            updateUI();
+        }
+
+        loadSettings();
+        initTest();
+
+        if (window.matchMedia('(display-mode: standalone)').matches) {
+            installBtn.classList.add('installed');
+            const t = translations[currentLanguage] || translations.en;
+            installBtn.innerHTML = `<i class="fas fa-check"></i> <span>${t.installed || 'Installed'}</span>`;
+            installBanner.classList.remove('show');
+        }
+    </script>
+</body>
+</html>
